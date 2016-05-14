@@ -101,4 +101,25 @@ PECOではお役立ちカテゴリ内で階層構造になったトピックを�
 
 ## 予約周りの設計
 
-記事のステータス
+記事に関する情報変更を予約することができる。オペで予約を行ない、毎分実行されるcronで実行される。
+変更できる項目は以下。
+
+* 記事ステータス
+* 公開日時
+* HOT
+
+予約を管理するテーブル schedulesは以下。
+
+|カラム|型|詳細|
+|:--|:--|:--|
+|id|int|連番のID|
+|execute_time|datetime|yyyy-mm-dd H:M:S 実行時刻を保持(unix timestampでないのはcakephpの仕様に合わせている)|
+|type|varchar(64)|typeに従って実行する処理を分ける。現状articleのみが入る。ファイルにtypeと実行するfunctionのmappingを持つ|
+|target_id|int|予約対象となるレコードのid。現状ではarticles.idがはいる。予約を検索するときに必要なのでカラムを作った|
+|params|text|json形式で更新処理に必要なパラメータを保持。queueデータとソースの依存を切り離したいので、updateする対象key(文字列)とvalueだけを保持する。Model名とかmethod名などを含めるとソース変更時の影響が大きくなるため。|
+|status|varchar(64)|ready:実行待ち  completed:完了  failed:失敗(たまたまDBの接続でエラーになった、というようなケースもあるので一定回数はリトライする。)|
+|fail_count|int|defaultは0。実行に失敗したらincrementする。一定回数以上失敗した場合はリトライしないように制御するため。|
+|created_by|int|予約作成者のID(accounts.id)|
+|disabled|tinyint(3)||
+|created|datetime||
+|modified|datetime||
