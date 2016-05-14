@@ -79,7 +79,34 @@
 ## features周りの設計
 
 featuresは記事の露出箇所を管理するための概念。  
+|カラム|定義|備考|
+|:--|:--|:--|
+| id                  | int(10) unsigned    |連番|
+| title               | varchar(1024)       |特集タイトル|
+| short_title         | varchar(1024)       |特集副題(お役立ちタブ内の特集だけで使われている)|
+| summary             | text                |内部向けの説明文|
+| description         | text                |ユーザに表示されるリード文。特集ページ(ex /feature/1)で使われる|
+| thumbnail           | int(10) unsigned    |サムネイルの画像ID。images.id|
+| feature_group_flags | int(10) unsigned    |feature_group_flags.idの和。featuresのレコードをグルーピングするためのカラム|
+| feature_group       | varchar(32)         |過去に使っていたカラムなのでdropする予定|
+| priority            | int(10) unsigned    |表示時の優先度|
+| status              | varchar(24)         |enabled/disabled|
+| disabled            | tinyint(3) unsigned |論理削除フラグ|
+| modified            | datetime            ||
+| created             | datetime            ||
+
 feature_articlesでfeatureとarticleのマッピングを表現する。
+|カラム|定義|備考|
+|:--|:--|:--|
+| id         | bigint(20) unsigned |連番|
+| feature_id | int(10) unsigned    |features.id|
+| article_id | int(10) unsigned    |articles.id|
+| priority   | int(10) unsigned    |表示時の優先度|
+| score      | int(10) unsigned    |表示時の優先度(※ priorityとscoreで2段階の優先度設定を行う。priorityが同じだった場合にscoreで比較する)|
+| disabled   | tinyint(3) unsigned |論理削除フラグ|
+| modified   | datetime            ||
+| created    | datetime            ||
+
 
 ### feature_group_flags
 
