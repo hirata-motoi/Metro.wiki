@@ -19,6 +19,7 @@
 * 記事ステータス
 * 公開日時
 * HOT
+* feed
 
 予約を管理するテーブル schedulesは以下。
 
@@ -30,11 +31,19 @@
 |target_id|int|予約対象となるレコードのid。現状ではarticles.idがはいる。予約を検索するときに必要なのでカラムを作った|
 |params|text|json形式で更新処理に必要なパラメータを保持。queueデータとソースの依存を切り離したいので、updateする対象key(文字列)とvalueだけを保持する。Model名とかmethod名などを含めるとソース変更時の影響が大きくなるため。|
 |status|varchar(64)|ready:実行待ち  completed:完了  failed:失敗(たまたまDBの接続でエラーになった、というようなケースもあるので一定回数はリトライする。)|
-|fail_count|int|defaultは0。実行に失敗したらincrementする。一定回数以上失敗した場合はリトライしないように制御するため。|
+|fail_count|int|defaultは0。実行に失敗したらincrementする。一定回数以上失敗した場合はリトライしないように制御するため。現状リトライ回数は3回|
 |created_by|int|予約作成者のID(accounts.id)|
 |disabled|tinyint(3)||
 |created|datetime||
 |modified|datetime||
+
+#### 関連するファイル
+
+|ファイル名|詳細|
+|:--|:--|
+|Controller/Ope/SchedulesController.php|予約管理画面|
+|Model/Schedule.php|予約関連のビジネスロジック|
+|Console/Command/ScheduleShell.php|予約実行ファイル。cronで実行する。|
 
 ### 広告主追加・編集
 
