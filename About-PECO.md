@@ -53,6 +53,21 @@
 
 ## features周りの設計
 
+featuresは記事の露出箇所を管理するための概念。
+feature_articlesでfeatureとarticleのマッピングを表現する。
+
+### feature_group_flags
+
+featuresをグルーピングするためのテーブル。
+feature_group_flags.idはbit値をとる。
+features.feature_group_flagsには、feature_group_flags.id の合計値が入る。
+初期値としては1(シンプルな露出箇所)、2(カテゴリ)の2
+| id | 意味 |
+|:--|:--|
+| 1 | シンプルな露出箇所 |
+| 2 | カテゴリ |
+
+
 ## topics周りの設計
 
 ## 予約周りの設計
