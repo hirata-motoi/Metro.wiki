@@ -61,12 +61,18 @@ feature_articlesでfeatureとarticleのマッピングを表現する。
 featuresをグルーピングするためのテーブル。
 feature_group_flags.idはbit値をとる。
 features.feature_group_flagsには、feature_group_flags.id の合計値が入る。
-初期値としては1(シンプルな露出箇所)、2(カテゴリ)の2
+初期値としては1(シンプルな露出箇所)、2(カテゴリ)の2種類だけ用意している。追加する際にはDBに直接レコード(次はid : 4)を追加する。
+
 | id | 意味 |
 |:--|:--|
 | 1 | シンプルな露出箇所 |
 | 2 | カテゴリ |
 
+### feature_pickups
+
+PC版トップページ、SP版トップページの上部に露出される記事を管理する。
+feature_articlesにてarticleとfeatureのひも付けをしている。
+feature_id 1に紐付いたarticleはPC版トップページ、SP版トップページに露出されるが、その中でもfeature_pickups.pickup_flags = 1のレコードはページ上部の枠に表示されるというロジック。
 
 ## topics周りの設計
 
