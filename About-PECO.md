@@ -96,6 +96,7 @@ featuresは記事の露出箇所を管理するための概念。
 | created             | datetime            ||
 
 feature_articlesでfeatureとarticleのマッピングを表現する。
+
 |カラム|定義|備考|
 |:--|:--|:--|
 | id         | bigint(20) unsigned |連番|
