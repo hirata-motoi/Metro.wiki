@@ -134,6 +134,21 @@ feature_id 1に紐付いたarticleはPC版トップページ、SP版トップペ
 「名前」はユーザに表示されるトピック名、「識別子」は内部でトピックを一意に識別する文字列。  
 ユーザに表示される名前は同じだが実体は違う（ex 識別子が「犬のしつけ」「猫のしつけ」で名前がどちらも「しつけ」とするケースに対応）
 
+|カラム|定義|備考|
+|:--|:--|:--|
+| id              | int(10) unsigned    |連番|
+| name            | varchar(128)        |ユーザに表示されるトピック名|
+| identifier      | varchar(128)        |一意に識別するための文字列|
+| detail          | text                |トピックリード文|
+| path            | text                |経路列挙モデルのpath(ex .1.2.3. 3の親が2、2の親が1)|
+| priority        | int(10) unsigned    |優先度|
+| thumbnail       | int(10) unsigned    |表示時の優先度(※ priorityとscoreで2段階の優先度設定を行う。priorityが同じだった場合にscoreで比較する)|
+| display_flags   | int(10) unsigned    |topic_display_flags.idの和。1:人気のトピックに露出する|
+| created_by      | int(10) unsigned    |トピックを作成したユーザのusers.id。ユーザが自由にトピックを作ることができるようにする想定でカラムを用意している|
+| disabled        | tinyint(3) unsigned |論理削除フラグ|
+| modified        | datetime            ||
+| created         | datetime            ||
+
 ### topic_display_flags
 
 topic_display_flags.idにはbit値が入る。topics.display_flagsにはtopic_display_flags.idの合計がはいる。  
